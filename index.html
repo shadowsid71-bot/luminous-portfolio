@@ -550,16 +550,169 @@ footer{
 
 <body>
 
-<!-- CINEMATIC INTRO -->
-<div id="intro">
-  <div class="intro-light"></div>
-  <div class="ink"></div>
-  <div class="intro-content">
-    <div class="intro-name">LUMINOUS<span class="slash">/</span></div>
-    <div class="intro-sub">PORTFOLIO</div>
-  </div>
-</div>
+  /* CINEMATIC LAKE INTRO */
+#intro{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:#030916;
+  transition:opacity .8s ease,visibility .8s ease;
+}
+#intro.hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
 
+.lake{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 70%,#102D59 0%,#091B36 35%,#030916 78%);
+}
+.lake-light{
+  position:absolute;
+  left:50%;
+  top:62%;
+  width:650px;
+  height:230px;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse,rgba(59,130,246,.35),transparent 70%);
+  filter:blur(35px);
+  animation:lakeGlow 4.5s ease forwards;
+}
+.lake-horizon{
+  position:absolute;
+  left:-10%;
+  right:-10%;
+  top:62%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#3B82F6,#93C5FD,#3B82F6,transparent);
+  box-shadow:0 0 25px #3B82F6;
+  opacity:.65;
+}
+.water-shimmer{
+  position:absolute;
+  left:-30%;
+  top:62%;
+  width:160%;
+  height:35%;
+  background:repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    rgba(147,197,253,.035) 2px,
+    transparent 5px,
+    transparent 15px
+  );
+  transform:perspective(300px) rotateX(12deg);
+  animation:waterMove 5s ease-in-out infinite;
+}
+
+/* SINGLE FALLING DROP */
+.water-drop{
+  position:absolute;
+  left:50%;
+  top:18%;
+  width:13px;
+  height:19px;
+  border-radius:70% 30% 65% 35%;
+  transform:translateX(-50%) rotate(45deg);
+  background:linear-gradient(135deg,#EEF4FF,#60A5FA 45%,#1D4ED8);
+  box-shadow:0 0 25px #3B82F6,0 0 55px rgba(59,130,246,.7);
+  animation:dropFall 1.25s cubic-bezier(.5,0,.8,.5) forwards;
+  z-index:3;
+}
+.water-ripple{
+  position:absolute;
+  left:50%;
+  top:62%;
+  width:20px;
+  height:10px;
+  border:2px solid rgba(147,197,253,.9);
+  border-radius:50%;
+  transform:translate(-50%,-50%) scale(.1);
+  opacity:0;
+  box-shadow:0 0 20px #3B82F6;
+  animation:ripple 2.1s 1.15s ease-out forwards;
+}
+
+/* LOGO REVEAL */
+.intro-content{
+  position:relative;
+  z-index:5;
+  text-align:center;
+  opacity:0;
+  transform:translateY(12px);
+  animation:logoReveal 1s 1.75s ease forwards;
+}
+.intro-name{
+  position:relative;
+  display:inline-block;
+  color:#EEF4FF;
+  font-size:clamp(2.7rem,9vw,7rem);
+  font-weight:950;
+  letter-spacing:-5px;
+  line-height:1.05;
+  text-shadow:0 0 20px rgba(59,130,246,.5),
+              0 0 65px rgba(59,130,246,.35);
+}
+.intro-line{
+  position:absolute;
+  top:53%;
+  left:50%;
+  width:0;
+  height:2px;
+  transform:translate(-50%,-50%);
+  background:linear-gradient(90deg,transparent,#93C5FD,#FFFFFF,#3B82F6,transparent);
+  box-shadow:0 0 15px #60A5FA,0 0 35px #3B82F6;
+  animation:lineSweep 1.1s 2.55s ease forwards;
+}
+.intro-sub{
+  margin-top:17px;
+  color:#93C5FD;
+  font-size:.8rem;
+  font-weight:800;
+  letter-spacing:9px;
+  opacity:0;
+  text-shadow:0 0 18px #3B82F6;
+  animation:portfolioReveal .8s 3.2s ease forwards;
+}
+
+/* ANIMATION TIMELINE */
+@keyframes dropFall{
+  0%{top:18%;opacity:0;transform:translateX(-50%) scale(.6) rotate(45deg)}
+  15%{opacity:1}
+  85%{opacity:1}
+  100%{top:62%;opacity:0;transform:translateX(-50%) scale(1.2) rotate(45deg)}
+}
+@keyframes ripple{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}
+  15%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(24,7)}
+}
+@keyframes lakeGlow{
+  0%{opacity:.15;transform:translate(-50%,-50%) scale(.5)}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}
+}
+@keyframes waterMove{
+  0%,100%{transform:perspective(300px) rotateX(12deg) translateY(0)}
+  50%{transform:perspective(300px) rotateX(12deg) translateY(9px)}
+}
+@keyframes logoReveal{
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes lineSweep{
+  0%{width:0}
+  100%{width:112%}
+}
+@keyframes portfolioReveal{
+  to{opacity:1}
+} 
+  
 <!-- NAVIGATION -->
 <header class="nav-wrap">
   <nav class="nav container">
@@ -826,7 +979,7 @@ window.addEventListener("load", () => {
 
   setTimeout(() => {
     intro.classList.add("hide");
-  }, 3300);
+   }, 5200);
 });
 
 // MOBILE NAVIGATION
